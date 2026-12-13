@@ -1,9 +1,11 @@
+import { Exclude } from "class-transformer";
 import { AfterInsert, AfterRemove, AfterUpdate, Column, Entity,  PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class User {
     @PrimaryGeneratedColumn()
     id: number;
+    // @Exclude()
     @Column()
     password: string;
     @Column()

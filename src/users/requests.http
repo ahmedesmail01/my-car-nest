@@ -1,10 +1,30 @@
+### signup user
 POST http://localhost:3000/users/signup
 Content-Type: application/json
 
 {
-    "email": "user@example.com",
+    "email": "snnnnnsds@example.com",
     "password": "SecurePassword123!" 
 }
+
+
+### sign in
+
+POST http://localhost:3000/users/signin
+Content-Type: application/json
+
+{
+    "email": "snnnnnsds@example.com",
+    "password": "SecurePassword123!" 
+}
+
+### whoami
+POST  http://localhost:3000/users/whoami
+
+
+### sign out
+POST http://localhost:3000/users/signout
+
 
 ### find all users
 
