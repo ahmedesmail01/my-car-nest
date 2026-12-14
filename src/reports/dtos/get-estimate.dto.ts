@@ -23,11 +23,11 @@ export class GetEstimateDto{
         mileage: number
     
         @IsLongitude()
-        @Transform(({value})=> parseInt(value))
+        @Transform(({value})=> parseFloat(value))
         lng: number
     
         @IsLatitude()
-        @Transform(({value})=> parseInt(value))
+        @Transform(({value})=> parseFloat(value))
         lat: number
     
         

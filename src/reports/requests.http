@@ -27,7 +27,7 @@
 
 
 ## try estimate 
-GET  GET http://localhost:3000/reports/?make=Toyota&model=Camry&year=2022&mileage=35000&lng=31.2357&lat=30.0444
+GET  http://localhost:3000/reports/?make=Toyota&model=Camry&year=2022&mileage=35000&lng=31.2357&lat=30.0444
 Content-Type: application/json
 
 
