@@ -1,4 +1,5 @@
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import type { Relation } from "typeorm";
 import { User } from "../users/user.entity.js";
 
 
@@ -31,6 +32,9 @@ export class Report {
     @Column()
     mileage: number
 
+    @Column({default: false})
+    approved: boolean
+
     @ManyToOne(()=>User, (user)=> user.reports)
-    user:User
+    user: Relation<User>
 }

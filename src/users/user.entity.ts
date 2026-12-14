@@ -1,6 +1,7 @@
 import { Exclude } from "class-transformer";
 import { AfterInsert, AfterRemove, AfterUpdate, Column, Entity,  OneToMany,  PrimaryGeneratedColumn } from "typeorm";
 import { Report } from "../reports/report.entity.js";
+import type { Relation } from "typeorm";
 
 @Entity()
 export class User {
@@ -28,5 +29,5 @@ export class User {
     }
 
     @OneToMany(()=>Report, (report)=> report.user)
-    reports: Report[]
+    reports: Relation<Report[]>
 }

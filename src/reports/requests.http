@@ -1,15 +1,34 @@
-## create a report
+# ## create a report
 
-POST http://localhost:3000/reports/create
+# POST http://localhost:3000/reports/create
+# Content-Type: application/json
+
+# {
+#   "make": "Toyota",
+#   "model": "Camry",
+#   "year": 2022,
+#   "mileage": 35000,
+#   "lng": 31.2357,
+#   "lat": 30.0444,
+#   "price": 18500
+# }
+
+
+# ## update approval 
+
+
+# PATCH  http://localhost:3000/reports/8
+
+# Content-Type: application/json
+
+# {
+#   "approved": true
+# }
+
+
+## try estimate 
+GET  GET http://localhost:3000/reports/?make=Toyota&model=Camry&year=2022&mileage=35000&lng=31.2357&lat=30.0444
 Content-Type: application/json
 
-{
-  "make": "Toyota",
-  "model": "Camry",
-  "year": 2022,
-  "mileage": 35000,
-  "lng": 31.2357,
-  "lat": 30.0444,
-  "price": 18500
-}
+
 
