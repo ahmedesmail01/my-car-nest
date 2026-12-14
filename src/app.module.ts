@@ -9,6 +9,7 @@ import { User } from './users/user.entity.js';
 import { APP_PIPE } from '@nestjs/core';
 import cookieSession from 'cookie-session';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { Report } from './reports/report.entity.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -33,7 +34,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         return {
           type: 'better-sqlite3',
        database: config.getOrThrow<string>('DB_NAME'),
-       entities: [User],
+       entities: [User, Report],
        synchronize: true,
         }
       }
