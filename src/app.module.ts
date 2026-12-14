@@ -8,6 +8,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/user.entity.js';
 import { APP_PIPE } from '@nestjs/core';
 import cookieSession from 'cookie-session';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -16,11 +17,27 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
     // then run `npx @nestjs/observe link` to write your key pair into .env.
-    TypeOrmModule.forRoot({
-      type: 'better-sqlite3',
-      database: 'mycv.db',
-      entities: [User],
-      synchronize: true,
+    // TypeOrmModule.forRoot({
+    //   type: 'better-sqlite3',
+    //   database: 'mycv.db',
+    //   entities: [User],
+    //   synchronize: true,
+    // }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: [`.env.${process.env.NODE_ENV}`],
+    }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService)=>{
+        return {
+          type: 'better-sqlite3',
+       database: config.getOrThrow<string>('DB_NAME'),
+       entities: [User],
+       synchronize: true,
+        }
+      }
+
     }),
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
