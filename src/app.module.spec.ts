@@ -20,12 +20,19 @@ describe('AppModule database configuration', () => {
     expect(new ConfigService().get('DB_NAME')).toBe(database);
   });
 
-  it('requires DB_NAME before creating the database connection', async () => {
-    const forRootAsync = vi.spyOn(TypeOrmModule, 'forRootAsync');
+  it.each([
+    [undefined, 'mycv.db'],
+    ['test', 'test.db'],
+  ])('reads ormconfig for NODE_ENV=%s', async (environment, database) => {
+    vi.stubEnv('NODE_ENV', environment);
+    const forRoot = vi.spyOn(TypeOrmModule, 'forRoot');
     await import('./app.module.js');
-    const options = forRootAsync.mock.calls[0][0];
-    vi.stubEnv('DB_NAME', undefined);
 
-    expect(() => options.useFactory!(new ConfigService())).toThrow('DB_NAME');
+    expect(forRoot).toHaveBeenCalledWith(expect.objectContaining({
+      type: 'better-sqlite3',
+      database,
+      synchronize: false,
+      autoLoadEntities: true,
+    }));
   });
 });

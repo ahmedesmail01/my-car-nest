@@ -10,6 +10,7 @@ import { APP_PIPE } from '@nestjs/core';
 import cookieSession from 'cookie-session';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { Report } from './reports/report.entity.js';
+import dbConfig from '../ormconfig.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,28 +19,20 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
     // then run `npx @nestjs/observe link` to write your key pair into .env.
-    // TypeOrmModule.forRoot({
-    //   type: 'better-sqlite3',
-    //   database: 'mycv.db',
-    //   entities: [User],
-    //   synchronize: true,
-    // }),
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: [`.env.${process.env.NODE_ENV}`],
+      envFilePath: [`.env.${process.env.NODE_ENV ?? 'development'}`],
     }),
-    TypeOrmModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService)=>{
-        return {
-          type: 'better-sqlite3',
-       database: config.getOrThrow<string>('DB_NAME'),
-       entities: [User, Report],
-       synchronize: true,
-        }
-      }
-
-    }),
+    TypeOrmModule.forRoot(dbConfig),
+    // TypeOrmModule.forRootAsync({
+    //   inject: [ConfigService],
+    //   useFactory: (config: ConfigService) => ({
+    //     type: 'better-sqlite3',
+    //     database: config.getOrThrow<string>('DB_NAME'),
+    //     entities: [User, Report],
+    //     synchronize: false,
+    //   }),
+    // }),
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
@@ -59,10 +52,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   ],
 })
 export class AppModule {
+  constructor(private configService: ConfigService){
+    
+  }
   configure(consumer: MiddlewareConsumer){
+    
     consumer.apply(
       cookieSession({
-        keys: ['userId']
+        keys: this.configService.get('COOKIE_KEY')
       })
     ).forRoutes('*')
   }
